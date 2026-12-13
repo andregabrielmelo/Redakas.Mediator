@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+    <!-- x-release-please-start-version -->
+    <VersionPrefix>1.0.0</VersionPrefix>
+    <!-- x-release-please-end -->
+    <Description>Pipeline behaviors and domain event dispatch for martinothamar's source-generated Mediator: a logging behavior that logs request names only, a HybridCache caching behavior driven by ICacheable queries and named cache profiles, and the registration of Redakas.SharedKernel's Mediator domain event dispatcher.</Description>
+    <PackageTags>mediator;cqrs;pipeline-behavior;hybridcache;caching;domain-events</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Mediator.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Caching.Hybrid" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Redakas.SharedKernel" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Redakas.Mediator.Tests" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build
+      include: scope
+    groups:
+      dotnet-platform:
+        patterns: ["Microsoft.*", "System.*", "Npgsql.*"]
+      tests:
+        patterns: ["xunit*", "NSubstitute", "Shouldly", "Testcontainers.*"]
+    # The package's own dependencies declare the lowest version that works; raise them on purpose.
+    ignore: 
+      - dependency-name: "Mediator.Abstractions"
+      - dependency-name: "Microsoft.Extensions.Caching.Hybrid"
+      - dependency-name: "Microsoft.Extensions.DependencyInjection.Abstractions"
+      - dependency-name: "Microsoft.Extensions.Logging.Abstractions"
+      - dependency-name: "Microsoft.Extensions.Options"
+      - dependency-name: "Redakas.SharedKernel"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: build

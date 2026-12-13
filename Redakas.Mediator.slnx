@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Redakas.Mediator/Redakas.Mediator.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Redakas.Mediator.Tests/Redakas.Mediator.Tests.csproj" />
+  </Folder>
+</Solution>
